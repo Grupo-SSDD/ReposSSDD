@@ -17,7 +17,6 @@ public sealed class ConsoleGame(
     private Guid? _playerId;
     private GameSnapshot? _currentState;
     private (int FirstDie, int SecondDie)? _lastRoll;
-    // BEGIN SOLUTION
     private bool _eventStreamAvailable = true;
     private List<GameEvent>? _eventsPendingGameAssociation;
     private const int MaximumLiveMessages = 12;
@@ -624,7 +623,7 @@ public sealed class ConsoleGame(
                     {
                         _eventsPendingGameAssociation = null;
                     }
-    
+
                     _gameId = result.State.Id;
                     _playerId = result.PlayerId;
                     _currentState = result.State;
@@ -657,14 +656,12 @@ public sealed class ConsoleGame(
                         break;
                     }
 
-                    // Sin RabbitMQ no llegan eventos: se reconcilia el estado por gRPC.
                     if (!_eventStreamAvailable)
                     {
                         _currentState = await gameClient.GetStateAsync(rollGameId, cancellationToken);
                         await WriteSnapshotAsync(_currentState, output);
                     }
 
-                    // Si no es nuestro turno, el servidor espera hasta que lo sea.
                     var roll = await gameClient.RollAsync(rollGameId, rollPlayerId, cancellationToken);
                     _currentState = roll.State;
                     _lastRoll = (roll.FirstDie, roll.SecondDie);

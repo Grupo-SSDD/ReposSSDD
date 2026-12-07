@@ -22,8 +22,6 @@ jobs:
           dotnet --info
           find . -name "*.csproj" -not -path "*/bin/*" -not -path "*/obj/*"
 
-      # Compila todos los proyectos del repo (Game.Core, Game.Server, Game.Client)
-      # sin depender de rutas ni del nombre de la solución.
       - name: Restore and build
         run: |
           set -e
@@ -33,7 +31,6 @@ jobs:
             echo "::endgroup::"
           done
 
-      # Comprueba que las imágenes Docker se construyen (requisito de entrega)
       - name: Build Docker images
         run: |
           docker build -f Dockerfile.server -t dados-server .

@@ -11,7 +11,6 @@ public sealed class RabbitGameEventPublisher(RabbitMqConnectionOptions options)
 {
     public RabbitMqConnectionOptions ConnectionOptions { get; } = options;
 
-    // Valores leídos de appsettings.json (sección RabbitMQ)
     public string ExchangeName => ConnectionOptions.ExchangeName;
     public string TurnRoutingKey => ConnectionOptions.TurnRoutingKey;
     public string ScoresRoutingKey => ConnectionOptions.ScoresRoutingKey;
@@ -156,5 +155,4 @@ public sealed class RabbitGameEventPublisher(RabbitMqConnectionOptions options)
             _connectionGate.Dispose();
         }
     }
-
 }

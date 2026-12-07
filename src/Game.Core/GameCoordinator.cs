@@ -98,10 +98,8 @@ public sealed class GameCoordinator
                 result = new JoinGameResult(player.Id, GameSnapshots.Create(game));
             }
 
-
             var deliveryWarning = await PublishEventsAsync(events, cancellationToken);
             return result with { EventDeliveryWarning = deliveryWarning };
-            
         }
         finally
         {
@@ -172,7 +170,6 @@ public sealed class GameCoordinator
                 {
                     if (waitedForTurn)
                     {
-                        // Simula un retraso en la tirada de dados para que el jugador vea el resultado de su tirada.
                         await Task.Delay(SimulatedRollDelay, cancellationToken);
                     }
 

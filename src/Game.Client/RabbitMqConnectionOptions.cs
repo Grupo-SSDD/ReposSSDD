@@ -4,7 +4,6 @@ namespace Game.Client;
 
 public sealed record RabbitMqConnectionOptions(string Host, string UserName, string Password, int Port = 5672)
 {
-    // Movidos desde las constantes del publicador/suscriptor (paso 7)
     public required string ExchangeName { get; init; }
     public required string TurnRoutingKey { get; init; }
     public required string ScoresRoutingKey { get; init; }
