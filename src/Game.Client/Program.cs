@@ -9,16 +9,11 @@ var configuration = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
     .AddEnvironmentVariables()
     .Build();
-// 1. Configuración de RabbitMQ (appsettings.json, sobrescribible con RABBITMQ_HOST, etc.)
 var rabbitOptions = RabbitMqConnectionOptions.FromConfiguration(configuration);
 
-// 2. Suscriptor de eventos con esa configuración
 await using var eventSubscriber = new RabbitGameEventSubscriber(rabbitOptions);
 
-
-// Aquí se crea el cliente gRPC y se pasa la dirección del servidor:
 await using var grpcClient = new GrpcGameClient(serverAddress);
-
 
 var ansiConsole = AnsiConsole.Console;
 

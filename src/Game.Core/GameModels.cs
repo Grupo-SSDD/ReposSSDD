@@ -27,12 +27,10 @@ public sealed class GameRuleException(GameError error, string message) : Excepti
     public GameError Error { get; } = error;
 }
 
-
 public sealed class GameEventDeliveryException(string message, Exception innerException)
     : Exception(message, innerException)
 {
 }
-
 
 public sealed record PlayerSnapshot(Guid Id, int Number, int Score);
 

@@ -14,7 +14,6 @@ public sealed class RabbitGameEventSubscriber(RabbitMqConnectionOptions options)
 {
     public RabbitMqConnectionOptions ConnectionOptions { get; } = options;
 
-    // Valores leídos de appsettings.json (sección RabbitMQ)
     public string ExchangeName => ConnectionOptions.ExchangeName;
     public string TurnRoutingKey => ConnectionOptions.TurnRoutingKey;
     public string ScoresRoutingKey => ConnectionOptions.ScoresRoutingKey;
@@ -58,9 +57,7 @@ public sealed class RabbitGameEventSubscriber(RabbitMqConnectionOptions options)
                         durable: true,
                         autoDelete: false,
                         cancellationToken: cancellationToken);
-                    
-                    // Cola temporal: nombre generado por el bróker, exclusiva de este cliente y
-                    // borrada al desconectar. Recibe tanto turnos como puntuaciones.
+
                     var queue = await channel.QueueDeclareAsync(
                         queue: string.Empty,
                         durable: false,
@@ -77,7 +74,7 @@ public sealed class RabbitGameEventSubscriber(RabbitMqConnectionOptions options)
                         exchange: ExchangeName,
                         routingKey: ScoresRoutingKey,
                         cancellationToken: cancellationToken);
-                
+
                     Task HandleEventReceivedAsync(object sender, BasicDeliverEventArgs delivery)
                     {
                         try

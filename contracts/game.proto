@@ -41,8 +41,8 @@ message GameState {
   int32 capacity = 3;
   GameStatus status = 4;
   repeated Player players = 5;
-  string current_player_id = 6;   // vacío = no hay turno (esperando o terminada)
-  string winner_id = 7;           // vacío = todavía no hay ganador
+  string current_player_id = 6;
+  string winner_id = 7;
 }
 
 message Player {
@@ -59,8 +59,8 @@ enum GameStatus {
 
 message TurnEvent {
   string game_id = 1;
-  int32 current_player_number = 2;  // 0 = partida terminada (jugadores numerados desde 1)
-  int32 winner_player_number = 3;   // 0 = todavía sin ganador
+  int32 current_player_number = 2;
+  int32 winner_player_number = 3;
 }
 
 message PlayerScore {
@@ -72,5 +72,5 @@ message PlayerScore {
 message ScoresEvent {
   string game_id = 1;
   repeated PlayerScore scores = 2;
-  int32 winner_player_number = 3;   // 0 = todavía sin ganador
+  int32 winner_player_number = 3;
 }
